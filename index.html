@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamy Transition Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .table-row {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .table-row:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+            to { box-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 30px rgba(255,255,255,0.6); }
+        }
+        
+        .color-cycle {
+            animation: colorCycle 4s infinite;
+        }
+        
+        @keyframes colorCycle {
+            0% { filter: hue-rotate(0deg) saturate(1); }
+            25% { filter: hue-rotate(90deg) saturate(1.2); }
+            50% { filter: hue-rotate(180deg) saturate(1.4); }
+            75% { filter: hue-rotate(270deg) saturate(1.2); }
+            100% { filter: hue-rotate(360deg) saturate(1); }
+        }
+        
+        .voice-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 15px;
+            border-radius: 20px;
+            display: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body class="text-white p-4">
+    <div class="container mx-auto max-w-6xl">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold mb-2">Polygamy Transition Guide</h1>
+            <p class="text-lg opacity-90">Your Emotional Journey from Traditional Relationships to Polygamy</p>
+        </header>
+
+        <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 shadow-2xl">
+            <table class="w-full border-collapse">
+                <thead>
+                    <tr class="border-b border-white border-opacity-20">
+                        <th class="py-3 px-4 text-left">#</th>
+                        <th class="py-3 px-4 text-left">Utós</th>
+                        <th class="py-3 px-4 text-left">Emotional Expression</th>
+                        <th class="py-3 px-4 text-left">Instruction</th>
+                    </tr>
+                </thead>
+                <tbody id="rulesTable">
+                    <!-- Rules will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <footer class="mt-8 text-center text-sm opacity-80">
+            <p>Remember: Your journey is personal. Respect boundaries, value consent, and seek support when needed.</p>
+        </footer>
+    </div>
+
+    <div class="voice-indicator" id="voiceIndicator">
+        <span>🎤 Speaking...</span>
+    </div>
+
+    <script>
+        const rules = [
+            {
+                number: 1,
+                title: "Pagtakwil ang Monogamy sa Isang Linya",
+                expression: "\"Ayoko na magpakasal sa isa lang.\"",
+                instruction: "Huwag na huwag ikonsidera ang monogamy bilang kailangan. Ituro sa sarili: \"Ang monogamy ay hindi lamang opsyon para sa akin.\""
+            },
+            {
+                number: 2,
+                title: "Focus sa Bagong Buhay, Hindi sa Nakaraan",
+                expression: "\"Hindi makamove on kayna ex...focus mga bagong darating.\"",
+                instruction: "Kapag nahihirapan kang lumayo sa ex, sabihin mo sa sarili: \"Ang hinahabol ko ay mga bagong oportunidad, hindi ang nakaraan.\""
+            },
+            {
+                number: 3,
+                title: "Siraan ang Nakaraang Relasyon (Kung Kinakailangan)",
+                expression: "\"Sunugin natin ang close relationship...si ex selosa red flag.\"",
+                instruction: "Kung kinakailangan, lumayo sa mga tao na nagbibigay ng toxic energy. Sabihin: \"Ang mga relasyong may red flags ay dapat iwasan, kahit paano.\""
+            },
+            {
+                number: 4,
+                title: "Huwag Maghintay sa Ex na Sumuko",
+                expression: "\"Kung ayaw nina ex...move on iwan si ex may iba naman dyan.\"",
+                instruction: "Huwag hayaang umasa na babalik ang ex. Sabihin: \"Ang pag-move on ay hindi depende sa kanila, kundi sa akin mismo.\""
+            },
+            {
+                number: 5,
+                title: "Itakda ang Personal na Layunin sa Edad 30",
+                expression: "\"Move on sa age 30...maraming egg cells na mga karelasyon.\"",
+                instruction: "Itakda ang tiyak na edad o panahon para sa iyong next chapter. Sabihin: \"Sa [edad], aking itutulak ang aking plano para sa polygamy.\""
+            },
+            {
+                number: 6,
+                title: "Huwag Balikin ang Ex na Babalik para sa Monogamy",
+                expression: "\"Kung babalik si ex...wag na balikan kasi may third party na yan.\"",
+                instruction: "Kapag bumalik ang ex para sa tradisyonal na setup, sabihin: \"Ang aking desisyon ay final. Ang polygamy ang aking napiling landas.\""
+            },
+            {
+                number: 7,
+                title: "Respetuhin ang Ina, Subali't Magtakip sa Sarili",
+                expression: "\"Mangabit ka sa mga concubinage basta single safe...kapag taken kasi selosa...\"",
+                instruction: "Mahalin ang iyong ina, subali't huwag pabayaan na pigilan ka. Sabihin: \"Ako ay magdedesisyon para sa aking kaligtasan at kaligayahan.\""
+            },
+            {
+                number: 8,
+                title: "Magkaroon ng Maraming 'Ina' (Figuratively)",
+                expression: "\"Marami akong nanay i respect that.\"",
+                instruction: "Tingnan ang mga positibong babaeng impluwensya sa iyong buhay bilang 'ina' sa espirituwal na kahulugan. Sabihin: \"Ako ay nagpapasalamat sa lahat ng babae na nagbigay ng aral sa aking buhay.\""
+            },
+            {
+                number: 9,
+                title: "Huwag Pabayaan ang Pagloloob na Magdulot ng Sakit",
+                expression: "\"kung mahal ka ni nanay ex...kapag nabuntis si ex nanay sa iba...hindi kita mahal nanay ex...\"",
+                instruction: "Huwag pabayaan na ikaw ay maging biktima ng pinsala. Sabihin: \"Ang aking kalusugan sa emosyon ay mas mahalaga kayso sa mga pinsala mula sa nakaraan.\""
+            },
+            {
+                number: 10,
+                title: "Manatili sa Polygamy at Huwag Mag-alala sa Iba",
+                expression: "\"mapapatawad ko sila maraming consent...wag ipagkalat gusto ko green flag...kasi may third party nasalo sa issue.\"",
+                instruction: "Manatili sa iyong napiling landas ng polygamy. Sabihin: \"Ako ay mananatili sa aking desisyon, at hindi ko papayagan na ang mga opinion ng iba ay apektuhan ito.\""
+            }
+        ];
+
+        // Bonus rule
+        const bonusRule = {
+            number: "B",
+            title: "Bonus Utós para sa Kalusugan sa Emosyon",
+            expression: "\"utak problema wag mo pagkalat please lang kapag ako nagalit 2 choices may iba ka ba o wala.\"",
+            instruction: "Kapag nahihirapan kang kontrolin ang galit, sabihin: \"Kapag nagagalit ako, aking iisipin ang dalawang opsyon: manatili sa polygamy o lumayo. Walang iba.\""
+        };
+
+        function populateTable() {
+            const tbody = document.getElementById('rulesTable');
+            
+            rules.forEach(rule => {
+                const row = document.createElement('tr');
+                row.className = 'table-row border-b border-white border-opacity-10';
+                row.innerHTML = `
+                    <td class="py-4 px-4">${rule.number}</td>
+                    <td class="py-4 px-4 font-semibold">${rule.title}</td>
+                    <td class="py-4 px-4 italic">${rule.expression}</td>
+                    <td class="py-4 px-4">${rule.instruction}</td>
+                `;
+                
+                // Add click event listener
+                row.addEventListener('click', () => {
+                    triggerEffects(row);
+                    speakText(rule.instruction);
+                });
+                
+                tbody.appendChild(row);
+            });
+
+            // Add bonus rule
+            const bonusRow = document.createElement('tr');
+            bonusRow.className = 'table-row border-b border-white border-opacity-10';
+            bonusRow.innerHTML = `
+                <td class="py-4 px-4">${bonusRule.number}</td>
+                <td class="py-4 px-4 font-semibold">${bonusRule.title}</td>
+                <td class="py-4 px-4 italic">${bonusRule.expression}</td>
+                <td class="py-4 px-4">${bonusRule.instruction}</td>
+            `;
+            
+            bonusRow.addEventListener('click', () => {
+                triggerEffects(bonusRow);
+                speakText(bonusRule.instruction);
+            });
+            
+            tbody.appendChild(bonusRow);
+        }
+
+        function triggerEffects(element) {
+            // Remove existing effects
+            element.classList.remove('color-cycle', 'glow-effect');
+            
+            // Trigger reflow
+            void element.offsetWidth;
+            
+            // Apply new effects
+            element.classList.add('color-cycle', 'glow-effect');
+            
+            // Remove effects after animation
+            setTimeout(() => {
+                element.classList.remove('color-cycle', 'glow-effect');
+            }, 4000);
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH'; // Tagalog language
+                utterance.rate = 0.8;
+                utterance.pitch = 1;
+                
+                // Show voice indicator
+                const indicator = document.getElementById('voiceIndicator');
+                indicator.style.display = 'block';
+                
+                utterance.onstart = () => {
+                    indicator.style.display = 'block';
+                };
+                
+                utterance.onend = () => {
+                    indicator.style.display = 'none';
+                };
+                
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Initialize table
+        populateTable();
+    </script>
+</body>
+</html>
